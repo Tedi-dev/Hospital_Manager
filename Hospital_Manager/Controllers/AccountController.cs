@@ -24,7 +24,7 @@ namespace Hospital_Manager.Controllers
         {
             if (!ModelState.IsValid)
             {
-                                return View(lvm);
+                return View(lvm);
             }
             var result = await sim.PasswordSignInAsync(lvm.UserName, lvm.Password, lvm.RememberMe, lockoutOnFailure: false);
             if (result.Succeeded)
@@ -39,11 +39,38 @@ namespace Hospital_Manager.Controllers
         {
             return View();
         }
-        [HttpGet]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Register(RegisterViewModel rvm)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(rvm);
+            }
+            var user = new User
+            {
+                FirstName = rvm.FirstName,
+                LastName = rvm.LastName,
+                UserName = rvm.UserName,
+                Email = rvm.Email
+            };
+            var result = await um.CreateAsync(user, rvm.Password);
+            if (result.Succeeded)
+            {
+                return RedirectToAction("Index", "Hospital");
+            }
+            foreach (var error in result.Errors)
+            {
+                ModelState.AddModelError(string.Empty, error.Description);
+            }
+            return View(rvm);
+        }
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
             await sim.SignOutAsync();
-            return RedirectToAction("Login");
-        }
+            return RedirectToAction("Login", "Account");
+        }   
     }
 }
