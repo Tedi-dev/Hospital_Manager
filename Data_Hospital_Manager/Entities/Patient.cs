@@ -43,6 +43,6 @@ namespace Data_Hospital_Manager.Entities
             get; set;
         } = new List<DoctorPatient>();
         public Guid? UserId { get; set; }
-        public User? User { get; set; }
+        public User User { get; set; }
     }
 }

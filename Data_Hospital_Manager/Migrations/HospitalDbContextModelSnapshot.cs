@@ -80,9 +80,14 @@ namespace Data_Hospital_Manager.Migrations
                     b.Property<int>("PatientId")
                         .HasColumnType("int");
 
+                    b.Property<Guid?>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("DoctorId", "PatientId");
 
                     b.HasIndex("PatientId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("DoctorPatients");
                 });
@@ -141,7 +146,7 @@ namespace Data_Hospital_Manager.Migrations
                             Id = 1,
                             Address = "123 Main St, Cityville",
                             BedsCount = 100,
-                            CreatedOn = new DateTime(2026, 11, 27, 14, 39, 25, 294, DateTimeKind.Local).AddTicks(3536),
+                            CreatedOn = new DateTime(2026, 12, 8, 14, 25, 33, 369, DateTimeKind.Local).AddTicks(5660),
                             Email = "hos@pital.con",
                             IsDeleted = false,
                             Name = "City Hospital",
@@ -152,7 +157,7 @@ namespace Data_Hospital_Manager.Migrations
                             Id = 2,
                             Address = "456 Elm St, Countyville",
                             BedsCount = 200,
-                            CreatedOn = new DateTime(2026, 11, 27, 14, 39, 25, 294, DateTimeKind.Local).AddTicks(3575),
+                            CreatedOn = new DateTime(2026, 12, 8, 14, 25, 33, 369, DateTimeKind.Local).AddTicks(5712),
                             Email = "hos@pital.com",
                             IsDeleted = false,
                             Name = "County General",
@@ -439,9 +444,15 @@ namespace Data_Hospital_Manager.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("Data_Hospital_Manager.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
                     b.Navigation("Doctor");
 
                     b.Navigation("Patient");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Data_Hospital_Manager.Entities.Hospital", b =>
