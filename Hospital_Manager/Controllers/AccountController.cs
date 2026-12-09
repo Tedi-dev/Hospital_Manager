@@ -1,5 +1,6 @@
 ﻿using Data_Hospital_Manager.Entities;
 using Hospital_Manager.ViewModels.User;
+using Data_Hospital_Manager.Configurations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
@@ -20,6 +21,7 @@ namespace Hospital_Manager.Controllers
             return View();
         }
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(LoginViewModel lvm)
         {
             if (!ModelState.IsValid)
@@ -43,6 +45,11 @@ namespace Hospital_Manager.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Register(RegisterViewModel rvm)
         {
+            if (um.NormalizeName(rvm.UserName) == um.NormalizeName(IdentitySeeder.AdminUserName))
+            {
+                ModelState.AddModelError(nameof(rvm.UserName), "This username is reserved.");
+            }
+
             if (!ModelState.IsValid)
             {
                 return View(rvm);

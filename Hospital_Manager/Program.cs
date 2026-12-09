@@ -1,6 +1,7 @@
 using Core_Hospital_Manager.Interfaces;
 using Core_Hospital_Manager.Services;
 using Data_Hospital_Manager;
+using Data_Hospital_Manager.Configurations;
 using Data_Hospital_Manager.Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -14,7 +15,7 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<HospitalDbContext>(options =>
     options.UseSqlServer(
-        builder.Configuration.GetConnectionString("Arsenal")));
+        builder.Configuration.GetConnectionString("HomeConnect")));
 builder.Services.AddIdentity<User, IdentityRole<Guid>>()
     .AddEntityFrameworkStores<HospitalDbContext>()
     .AddDefaultTokenProviders();
@@ -23,6 +24,22 @@ builder.Services.AddScoped<IDoctorService, DoctorService>();
 builder.Services.AddScoped<IPatientService, PatientService>();
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    var services = scope.ServiceProvider;
+
+    var roleManager = services
+        .GetRequiredService<RoleManager<IdentityRole<Guid>>>();
+
+    var userManager = services
+        .GetRequiredService<UserManager<User>>();
+
+    await IdentitySeeder.SeedRolesAsync(roleManager);
+
+    await IdentitySeeder.SeedAdminAsync(
+        userManager, app.Configuration["Admin:Password"]!);
+}
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
