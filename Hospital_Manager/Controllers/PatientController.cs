@@ -3,12 +3,14 @@ using Core_Hospital_Manager.Services;
 using Data_Hospital_Manager;
 using Data_Hospital_Manager.Entities;
 using Hospital_Manager.ViewModels.Parent;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace Hospital_Manager.Controllers
 {
+    [Authorize(Roles = "Admin, Doctor")]
     public class PatientController : Controller
     {
         private readonly IPatientService _PService;
@@ -36,6 +38,7 @@ namespace Hospital_Manager.Controllers
             }
             return View(model);
         }
+
         public async Task<IActionResult> Details(int id)
         {
             var patient = await _PService.GetByIdAsync(id);

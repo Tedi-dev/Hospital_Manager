@@ -15,7 +15,7 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<HospitalDbContext>(options =>
     options.UseSqlServer(
-        builder.Configuration.GetConnectionString("HomeConnect")));
+        builder.Configuration.GetConnectionString("ShcoolConnection")));
 builder.Services.AddIdentity<User, IdentityRole<Guid>>()
     .AddEntityFrameworkStores<HospitalDbContext>()
     .AddDefaultTokenProviders();
