@@ -29,7 +29,29 @@ namespace Data_Hospital_Manager.Configs
             builder.HasOne(d => d.User)
                 .WithOne(u => u.Doctor)
                 .OnDelete(DeleteBehavior.Restrict);
-
+            builder.HasData(
+                new Doctor
+                {
+                    FirstName = "John",
+                    LastName = "Doe",
+                    Specialty = "Cardiology",
+                    Email = "examp@mail.com",
+                    PhoneNumber = "123-456-7890",
+                    HospitalId = 1,
+                    UserId = null,
+                    IsAccepted = true
+                },
+                new Doctor
+                {
+                    FirstName = "Jane",
+                    LastName = "Smith",
+                    Specialty = "Neurology",
+                    Email = "examp@mail.com",
+                    PhoneNumber = "987-654-3210",
+                    HospitalId = 2,
+                    UserId = null,
+                    IsAccepted = true
+                });
         }
     }
 }
