@@ -32,6 +32,7 @@ namespace Data_Hospital_Manager.Configs
             builder.HasData(
                 new Doctor
                 {
+                    Id = -2,
                     FirstName = "John",
                     LastName = "Doe",
                     Specialty = "Cardiology",
@@ -43,6 +44,7 @@ namespace Data_Hospital_Manager.Configs
                 },
                 new Doctor
                 {
+                    Id = -1,
                     FirstName = "Jane",
                     LastName = "Smith",
                     Specialty = "Neurology",
