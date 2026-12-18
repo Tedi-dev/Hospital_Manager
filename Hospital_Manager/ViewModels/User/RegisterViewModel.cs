@@ -35,5 +35,11 @@ namespace Hospital_Manager.ViewModels.User
         {
             get; set;
         } = string.Empty;
+        [Required(ErrorMessage = "You have to have a role")]
+        public string Role { set; get; } = string.Empty;
+        [Required, Phone]
+        public string PhoneNumber {  get; set; } = string.Empty;
+        public string Specialty {  get; set; } = string.Empty;
+        public string HospitalId { get; set; }
     }
 }

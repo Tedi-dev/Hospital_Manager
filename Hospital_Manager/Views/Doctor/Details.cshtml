@@ -64,3 +64,18 @@
     }
     <a asp-action="Index">Back to List</a>
 </div>
+
+@if(User.IsInRole("Admin") || User.IsInRole("Doctor"))
+{
+    <h4>Patients</h4>
+    if(Model.Patients.Any())
+    {
+        <select class="form-select">
+            <option selected diaabled>View patients</option>
+            @foreach (var patient in Model.Patients)
+            {
+                <option>@patient</option>
+            }
+        </select>
+    }
+}

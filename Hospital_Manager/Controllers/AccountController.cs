@@ -4,6 +4,9 @@ using Data_Hospital_Manager.Configurations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
+using Core_Hospital_Manager.Interfaces;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Hospital_Manager.Controllers
 {
@@ -11,10 +14,17 @@ namespace Hospital_Manager.Controllers
     {
         private readonly SignInManager<User> sim;
         private readonly UserManager<User> um;
+        private readonly IHospitalService h_service;
+        private readonly IDoctorService d_service;
+        private readonly IPatientService p_service;
         public AccountController(SignInManager<User> sim, UserManager<User> um)
         {
             this.sim = sim;
             this.um = um;
+        }
+        private async Task PopulateRegisterDropdowns()
+        {
+            ViewBag.Hospitals = new SelectList(await h_service.GetAllAsync(), "Id", "Name");
         }
         [HttpGet]
         public IActionResult Login()
@@ -38,8 +48,9 @@ namespace Hospital_Manager.Controllers
             return View(lvm);
         }
         [HttpGet]
-        public IActionResult Register()
+        public async Task<IActionResult> Register()
         {
+            await PopulateRegisterDropdowns();
             return View();
         }
         [HttpPost]

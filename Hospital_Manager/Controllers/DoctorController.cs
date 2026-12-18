@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using System.Runtime.Intrinsics.Arm;
 
 namespace Hospital_Manager.Controllers
 {
@@ -58,6 +59,13 @@ namespace Hospital_Manager.Controllers
                 return NotFound();
             }
 
+            List<string> patiants = new List<string>();
+
+            if (User.IsInRole("Admin") || User.IsInRole("Doctor"))
+            {
+                patiants = [.. doctor.DoctorPatients.Select(dp => $"{dp.Patient.FirstName} {dp.Patient.LastName}")];
+            }
+
             var model = new DoctorDetailsViewModel
             {
                 Id = doctor.Id,
@@ -67,7 +75,7 @@ namespace Hospital_Manager.Controllers
                 Email = doctor.Email,
                 PhoneNumber = doctor.PhoneNumber,
                 HospitalName = doctor.Hospital.Name,
-                Patients = doctor.DoctorPatients.Select(dp => $"{dp.Patient.FirstName} {dp.Patient.LastName}").ToList()
+                Patients = [.. doctor.DoctorPatients.Select(dp => $"{dp.Patient.FirstName} {dp.Patient.LastName}")]
             };
 
             return View(model);
